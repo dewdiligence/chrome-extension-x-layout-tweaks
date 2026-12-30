@@ -1,0 +1,197 @@
+/*
+ * X serves two front ends, so each feature has two sets of selectors:
+ *   "new"     - the [data-app-frame] layout
+ *   "classic" - the data-testid layout
+ */
+
+:root {
+  --xt-menu-font: 14px;
+  --xt-menu-icon: 20px;
+  --xt-menu-width: 200px;
+  --xt-sidebar-width: 350px;
+  --xt-sidebar-opacity: 0.5;
+  --xt-ad-color: #cc5500;
+}
+
+/* ---------- 1. Widest possible post area, sidebars at the edges ---------- */
+
+/* new */
+@media (min-width: 1024px) {
+  [data-app-frame]:has([data-app-frame-nav] + div > aside) {
+    max-width: none !important;
+  }
+
+  [data-app-frame] > div:has(> [data-app-frame-nav] + div > aside) {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+  }
+
+  [data-app-frame-nav] + div:has(> aside) {
+    display: grid !important;
+    grid-column: 2 !important;
+    grid-template-columns: minmax(0, 1fr) var(--xt-sidebar-width) !important;
+    column-gap: 20px !important;
+  }
+
+  [data-app-frame-nav] + div > :not(aside):has(+ aside) {
+    grid-column: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    --x-timeline-max-width: 100%;
+  }
+
+  [data-app-frame-nav] + div > aside {
+    grid-column: 2 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  [data-app-frame-nav] + div:has(> aside) main,
+  [data-app-frame-nav] + div:has(> aside) :is([class*="max-w-(--x-main-column-width)"], [class*="max-w-[600px]"]) {
+    max-width: none !important;
+  }
+}
+
+/* classic */
+header[role="banner"]:has(~ main [data-testid="sidebarColumn"]) {
+  flex-grow: 0 !important;
+}
+
+main[role="main"]:has([data-testid="sidebarColumn"]) {
+  flex-grow: 1 !important;
+  align-items: stretch !important;
+}
+
+main[role="main"]:has([data-testid="sidebarColumn"]) > div,
+main[role="main"]:has([data-testid="sidebarColumn"]) > div > div {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+[data-testid="primaryColumn"]:has(~ [data-testid="sidebarColumn"]) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+[data-testid="primaryColumn"] ~ [data-testid="sidebarColumn"] {
+  flex-shrink: 0 !important;
+  margin-inline: 20px 10px !important;
+}
+
+/* X centers the page on wide screens with margins like this one */
+header[role="banner"]:has(~ main [data-testid="sidebarColumn"]) > div {
+  margin-left: 0 !important;
+}
+
+[data-testid="primaryColumn"]:has(~ [data-testid="sidebarColumn"]) > div,
+[data-testid="primaryColumn"]:has(~ [data-testid="sidebarColumn"]) > div > div {
+  max-width: none !important;
+}
+
+/* ---------- 2. Smaller left menu ---------- */
+
+/* new */
+[data-app-frame-nav] > div {
+  width: calc(64px + (var(--xt-menu-width) - 64px) * var(--x-sidebar-expanded, 0)) !important;
+}
+
+[data-app-frame-nav] [class*="h-[52px]"] {
+  height: 40px !important;
+}
+
+[data-app-frame-nav] [class*="group/sidebar-item"] {
+  height: 36px !important;
+}
+
+[data-app-frame-nav] [class*="group/sidebar-item"] > [class*="size-[44px]"] {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+[data-app-frame-nav] [class*="group/sidebar-item"] [class*="size-[26px]"],
+[data-app-frame-nav] [class*="group/sidebar-item"] [class*="size-[26px]"] svg,
+[data-app-frame-nav] a[aria-label="X"] svg {
+  width: var(--xt-menu-icon) !important;
+  height: var(--xt-menu-icon) !important;
+}
+
+[data-app-frame-nav] [class*="group/sidebar-button"] [class*="size-[36px]"] {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+[data-app-frame-nav] [class*="group/sidebar-button"] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+[data-app-frame-nav] :is([class*="text-headline"], [class*="text-body"]) {
+  font-size: var(--xt-menu-font) !important;
+  line-height: 18px !important;
+}
+
+[data-app-frame-nav] [class*="text-subtext1"] {
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+/* classic */
+header[role="banner"] nav svg,
+header[role="banner"] h1 svg {
+  width: var(--xt-menu-icon) !important;
+  height: var(--xt-menu-icon) !important;
+}
+
+/* [aria-live] is the unread badge, which keeps its own size */
+header[role="banner"] nav :is(a, button) [dir]:not([aria-live]),
+header[role="banner"] [data-testid="SideNav_NewTweet_Button"] [dir],
+header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] [dir] {
+  font-size: var(--xt-menu-font) !important;
+  line-height: 18px !important;
+}
+
+header[role="banner"] nav :is(a, button) > div {
+  padding: 8px !important;
+}
+
+/* Below 1265px the classic menu is already icon-only */
+@media (min-width: 1265px) {
+  header[role="banner"] > div,
+  header[role="banner"] > div > div,
+  header[role="banner"] > div > div > div {
+    width: var(--xt-menu-width) !important;
+  }
+}
+
+/* ---------- 3. Dimmed right sidebar, full strength on hover ---------- */
+
+[data-app-frame-nav] + div > aside,
+[data-testid="sidebarColumn"] {
+  opacity: var(--xt-sidebar-opacity);
+  transition: opacity 0.15s ease;
+}
+
+/* :focus-within keeps search readable while typing */
+[data-app-frame-nav] + div > aside:is(:hover, :focus-within),
+[data-testid="sidebarColumn"]:is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+/* ---------- 4. Burnt orange ads (marked by content.js) ---------- */
+
+[data-xt-ad] {
+  background-color: var(--xt-ad-color) !important;
+}
+
+/* White text for contrast, leaving filled buttons and liked/reposted icons alone */
+[data-xt-ad] *:not(
+  [data-slot="xds-button"],
+  [data-slot="xds-button"] *,
+  [data-testid$="follow"],
+  [data-testid$="follow"] *,
+  [aria-pressed="true"],
+  [aria-pressed="true"] *
+) {
+  color: #fff !important;
+}

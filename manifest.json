@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "X Layout Tweaks",
+  "version": "1.0.0",
+  "description": "Wider posts, smaller left menu, dimmed right sidebar and highlighted ads on x.com.",
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
